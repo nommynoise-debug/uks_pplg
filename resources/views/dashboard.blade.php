@@ -43,7 +43,7 @@
                 <a href="{{ route('students.index') }}" class="font-display text-2xl font-semibold text-sage-900 tabular-nums hover:text-sage-600" data-count="{{ $totalStudents }}">{{ $totalStudents }}</a>
             </div>
             <div class="ops-metric-row flex items-baseline justify-between py-2.5">
-                <span class="text-xs font-medium text-sage-500">Jenis obat</span>
+                <span class="text-xs font-medium text-sage-500">Jumlah Obat</span>
                 <a href="{{ route('medicines.index') }}" class="font-display text-2xl font-semibold text-sage-900 tabular-nums hover:text-sage-600">
                     <span data-count="{{ $totalMedicines }}">{{ $totalMedicines }}</span>
                 </a>
