@@ -93,9 +93,6 @@
         <strong>Dicetak pada:</strong> {{ $generatedAt->format('d/m/Y H:i') }} WIB &nbsp;|&nbsp;
         <strong>Petugas:</strong> {{ $officer->name ?? 'Admin UKS' }} &nbsp;|&nbsp;
         <strong>Total Data:</strong> {{ $visits->count() }} kunjungan
-        @if (!empty($filters['date_from']) || !empty($filters['date_to']))
-            &nbsp;|&nbsp; <strong>Periode:</strong> {{ $filters['date_from'] ?: 'Awal' }} s/d {{ $filters['date_to'] ?: 'Sekarang' }}
-        @endif
     </div>
 
     <table>

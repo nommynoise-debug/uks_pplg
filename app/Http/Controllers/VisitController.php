@@ -27,9 +27,7 @@ class VisitController extends Controller
         $query = $this->filteredQuery($request);
         $visits = $query->latest('visited_at')->paginate(10)->withQueryString();
 
-        $medicines = Medicine::orderBy('name')->get(['code', 'name']);
-
-        return view('visits.index', compact('visits', 'medicines'));
+        return view('visits.index', compact('visits'));
     }
 
     public function create(Request $request): View
@@ -182,7 +180,7 @@ class VisitController extends Controller
 
         $pdf = Pdf::loadView('visits.pdf', [
             'visits' => $visits,
-            'filters' => $request->only(['search', 'student_id', 'medicine_id', 'status', 'date_from', 'date_to']),
+            'filters' => $request->only(['search', 'student_id', 'status']),
             'generatedAt' => now(),
             'officer' => Auth::user(),
         ])->setPaper('a4', 'landscape');
@@ -309,20 +307,8 @@ class VisitController extends Controller
             $query->where('student_id', $studentId);
         }
 
-        if ($medicineId = $request->input('medicine_id')) {
-            $query->where('medicine_id', $medicineId);
-        }
-
         if ($status = $request->input('status')) {
             $query->where('status', $status);
-        }
-
-        if ($dateFrom = $request->input('date_from')) {
-            $query->whereDate('visited_at', '>=', $dateFrom);
-        }
-
-        if ($dateTo = $request->input('date_to')) {
-            $query->whereDate('visited_at', '<=', $dateTo);
         }
 
         return $query;
