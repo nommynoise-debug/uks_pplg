@@ -1,0 +1,25 @@
+/* =========================================================
+   Halaman Data Obat — UKATEL
+   ========================================================= */
+
+.medicine-filter-bar {
+    background-color: #eef3ef;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+}
+
+.medicine-thumb {
+    border-radius: 8px;
+    border: 1px solid #dce5de;
+    object-fit: cover;
+}
+
+.medicine-preview-img {
+    border: 1px solid #c2d3c8;
+    border-radius: 10px;
+}
+
+.medicine-detail-photo {
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+}

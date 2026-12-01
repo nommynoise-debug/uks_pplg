@@ -1,0 +1,63 @@
+/* =========================================================
+   Portal Siswa — UKATEL (Selaras dengan DESIGN.md)
+   ========================================================= */
+
+.student-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #4f635a;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.student-nav-link:hover {
+    background-color: #eef3ef;
+    color: #172620;
+}
+
+.student-nav-link.active {
+    background-color: #e6f2ec;
+    color: #1b5e43;
+    font-weight: 600;
+}
+
+.student-med-card {
+    background-color: #ffffff;
+    border: 1px solid #dce5de;
+    border-radius: 12px;
+    transition: border-color 150ms ease;
+}
+
+.student-med-card:hover {
+    border-color: #b4cbbf;
+}
+
+.portal-tab-switcher {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background-color: #eef3ef;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.portal-tab-item {
+    text-align: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4f635a;
+    transition: background-color 130ms ease, color 130ms ease;
+}
+
+.portal-tab-item.active {
+    background-color: #ffffff;
+    color: #1b5e43;
+    box-shadow: 0 1px 2px rgba(23, 38, 32, 0.08);
+}

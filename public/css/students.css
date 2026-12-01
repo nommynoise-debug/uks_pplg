@@ -1,0 +1,32 @@
+/* =========================================================
+   Halaman Data Siswa — UKATEL
+   ========================================================= */
+
+.student-filter-bar {
+    background-color: #eef3ef;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+}
+
+.student-avatar {
+    background-color: #1b5e43;
+    border-radius: 10px;
+}
+
+.student-allergy-box {
+    background-color: #fffbf2;
+    border: 1px solid #f2dfb8;
+    border-left: 3px solid #b45309;
+    border-radius: 6px;
+}
+
+.student-visit-card {
+    background-color: #fbfcfa;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    transition: border-color 140ms ease;
+}
+
+.student-visit-card:hover {
+    border-color: #9fb8a9;
+}

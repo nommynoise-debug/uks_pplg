@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "watch:changes": "powershell -ExecutionPolicy Bypass -File watch-changes.ps1"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

@@ -1,0 +1,91 @@
+/* =========================================================
+   Halaman Login — UKATEL (Editorial Clinical Split)
+   ========================================================= */
+
+body.login-page {
+    background-color: #ffffff;
+    color: #172620;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.login-editorial-panel {
+    background-color: #edf3ee;
+    border-right: 1px solid #d5e2d8;
+}
+
+.login-headline {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+}
+
+.login-brand-mark {
+    border: 1px solid #d5e2d8;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.login-input {
+    border-radius: 6px;
+    border: 1px solid #c2d3c8;
+    background-color: #ffffff;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.login-input:focus {
+    border-color: #1b5e43;
+    box-shadow: 0 0 0 3px rgba(27, 94, 67, 0.12);
+    outline: none;
+}
+
+/* Sembunyikan tombol reveal/clear bawaan Edge agar tidak dobel dengan ikon mata */
+.login-input::-ms-reveal,
+.login-input::-ms-clear {
+    display: none;
+}
+
+.pwd-field-wrap {
+    position: relative;
+    display: block;
+}
+
+.pwd-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #4f635a;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+.pwd-toggle-btn:hover {
+    color: #172620;
+    background-color: #eef3ef;
+}
+
+.login-submit-btn {
+    background-color: #1b5e43;
+    border-radius: 8px;
+    transition: background-color 140ms ease;
+}
+
+.login-submit-btn:hover {
+    background-color: #144833;
+}
+
+.login-demo-box {
+    background-color: #f5f7f4;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+}
