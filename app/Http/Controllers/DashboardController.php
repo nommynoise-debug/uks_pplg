@@ -18,7 +18,8 @@ class DashboardController extends Controller
         $totalVisits = Visit::count();
         $todayVisits = Visit::whereDate('visited_at', today())->count();
         $activeInUks = Visit::where('status', 'dirawat')->count();
-        $lowStockMedicines = Medicine::whereColumn('stock', '<=', 'min_stock')
+        $lowStockMedicines = Medicine::where('stock', '>', 0)
+            ->whereColumn('stock', '<=', 'min_stock')
             ->orderBy('stock')
             ->get();
 

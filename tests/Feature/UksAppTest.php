@@ -47,6 +47,45 @@ class UksAppTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_medicine_stock_filters_separate_empty_and_low_stock(): void
+    {
+        $this->actingAs($this->createUser());
+
+        Medicine::create([
+            'name' => 'Obat Habis Test',
+            'category' => 'Test',
+            'stock' => 0,
+            'min_stock' => 5,
+            'unit' => 'tablet',
+        ]);
+        Medicine::create([
+            'name' => 'Obat Menipis Test',
+            'category' => 'Test',
+            'stock' => 2,
+            'min_stock' => 5,
+            'unit' => 'tablet',
+        ]);
+        Medicine::create([
+            'name' => 'Obat Aman Test',
+            'category' => 'Test',
+            'stock' => 10,
+            'min_stock' => 5,
+            'unit' => 'tablet',
+        ]);
+
+        $this->get('/medicines?stock_status=low')
+            ->assertOk()
+            ->assertSee('Obat Menipis Test')
+            ->assertDontSee('Obat Habis Test')
+            ->assertDontSee('Obat Aman Test');
+
+        $this->get('/medicines?stock_status=empty')
+            ->assertOk()
+            ->assertSee('Obat Habis Test')
+            ->assertDontSee('Obat Menipis Test')
+            ->assertDontSee('Obat Aman Test');
+    }
+
     public function test_dashboard_and_crud_modules_work_with_validation_upload_and_exports(): void
     {
         Storage::fake('public');

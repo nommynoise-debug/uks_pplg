@@ -31,7 +31,8 @@ class MedicineController extends Controller
 
         if ($stockStatus = $request->input('stock_status')) {
             if ($stockStatus === 'low') {
-                $query->whereColumn('stock', '<=', 'min_stock');
+                $query->where('stock', '>', 0)
+                    ->whereColumn('stock', '<=', 'min_stock');
             } elseif ($stockStatus === 'safe') {
                 $query->whereColumn('stock', '>', 'min_stock');
             } elseif ($stockStatus === 'empty') {

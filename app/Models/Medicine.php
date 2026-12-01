@@ -45,7 +45,7 @@ class Medicine extends Model
 
     public function getIsLowStockAttribute(): bool
     {
-        return $this->stock <= $this->min_stock;
+        return $this->stock > 0 && $this->stock <= $this->min_stock;
     }
 
     public function getIsExpiredAttribute(): bool

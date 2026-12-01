@@ -26,7 +26,7 @@
             <dl class="mt-5 space-y-2.5 border-t border-sage-100 pt-4 text-sm">
                 <div class="flex justify-between">
                     <dt class="text-sage-600">Stok Tersedia</dt>
-                    <dd class="font-bold {{ $medicine->is_low_stock ? 'text-amber-700' : 'text-emerald-700' }}">{{ $medicine->stock }} {{ $medicine->unit }}</dd>
+                    <dd class="font-bold {{ $medicine->stock === 0 ? 'text-red-700' : ($medicine->is_low_stock ? 'text-amber-700' : 'text-emerald-700') }}">{{ $medicine->stock }} {{ $medicine->unit }}</dd>
                 </div>
                 <div class="flex justify-between">
                     <dt class="text-sage-600">Batas Minimum</dt>
