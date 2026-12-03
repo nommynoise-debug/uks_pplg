@@ -26,6 +26,8 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
                 $count = (int) $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
                 if ($count === 0) {
                     passthru("php artisan db:seed --force 2>&1");
+                } else {
+                    passthru("php artisan db:seed --class=UserSeeder --force 2>&1");
                 }
             }
             $pdo->exec("SELECT pg_advisory_unlock(725901)");
