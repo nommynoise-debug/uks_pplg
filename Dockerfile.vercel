@@ -15,6 +15,7 @@ FROM dunglas/frankenphp:1-php8.3-bookworm
 
 RUN install-php-extensions \
     pdo_mysql \
+    pdo_pgsql \
     intl \
     zip \
     gd \
@@ -26,6 +27,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 
 COPY Caddyfile /etc/frankenphp/Caddyfile
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /etc/frankenphp/Caddyfile /usr/local/bin/docker-entrypoint.sh \
+    && chmod +x /usr/local/bin/docker-entrypoint.sh
 
 COPY composer.json composer.lock ./
 
@@ -40,17 +44,24 @@ COPY . .
 
 COPY --from=assets /app/public/build ./public/build
 
-RUN php artisan package:discover \
-    && mkdir -p storage/framework/cache \
+RUN rm -f bootstrap/cache/*.php \
+    && mkdir -p storage/app/public \
+       storage/framework/cache \
        storage/framework/sessions \
        storage/framework/views \
+       storage/logs \
        bootstrap/cache \
+    && php artisan package:discover --ansi \
     && chown -R www-data:www-data storage bootstrap/cache
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
+ENV SESSION_DRIVER=database
+ENV CACHE_STORE=database
+ENV XDG_CONFIG_HOME=/tmp/caddy-config
+ENV XDG_DATA_HOME=/tmp/caddy-data
 
 USER www-data
 
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["/usr/local/bin/docker-entrypoint.sh"]
